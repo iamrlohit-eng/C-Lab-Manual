@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>DS Lab Programs</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #e2e6ed;
+      --surface: #acb0b6;
+      --surface-raised: #c1c4c8;
+      --text: #131313;
+      --muted: #3a3f47;
+      --accent: #031d16;
+      --line: #171819;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(52, 124, 123, .2), transparent 34rem),
+        var(--background);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 68px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    .intro {
+      max-width: 680px;
+      margin: 18px 0 0;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 0 0 26px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .filter-tab {
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-tab:hover {
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .filter-tab.active {
+      background: #70e1c11f;
+      color: var(--accent);
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+
+    .search {
+      width: min(390px, 100%);
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px #70e1c122;
+    }
+
+    .program-list {
+      display: grid;
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.35rem;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .part-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid #70e1c144;
+      border-radius: 999px;
+      background: #70e1c112;
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    .part-badge.part-b {
+      border-color: #f59e0b55;
+      background: #f59e0b16;
+      color: #fbbf24;
+    }
+
+    .number.part-b {
+      border-color: #f59e0b44;
+      background: #f59e0b14;
+      color: #fbbf24;
+    }
+
+    .output-section {
+      margin-top: 18px;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .output-label {
+      color: #fbbf24;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .output-pre {
+      max-height: 360px;
+      overflow: auto;
+      margin: 0;
+      padding: 16px 18px;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background: #080d16;
+    }
+
+    .output-pre code {
+      color: #b7f7e3;
+      font: .82rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .manual {
+      overflow: hidden;
+      margin: 0 0 34px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .manual-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+    }
+
+    .manual-heading h2 {
+      font-size: 1.2rem;
+    }
+
+    .manual-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .manual-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .manual-actions a {
+      display: inline-block;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-raised);
+      color: var(--text);
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    .manual-actions a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pdf-preview {
+      display: block;
+      width: 100%;
+      height: min(72vh, 760px);
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .program {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(130deg, var(--surface), #162133 75%);
+    }
+
+    .program-summary {
+      display: grid;
+      grid-template-columns: 52px 1fr auto auto;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+    }
+
+    .program-toggle {
+      white-space: nowrap;
+    }
+
+    .number {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #70e1c144;
+      border-radius: 12px;
+      background: #70e1c111;
+      color: var(--accent);
+      font-weight: 750;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.13rem;
+      line-height: 1.35;
+    }
+
+    .filename {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font: .82rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .tag {
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 650;
+    }
+
+    .program-body {
+      padding: 0 22px 22px;
+    }
+
+    .description {
+      margin: 0 0 16px 70px;
+      color: var(--muted);
+    }
+
+    .code-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-raised);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: .82rem;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    pre {
+      max-height: 520px;
+      overflow: auto;
+      margin: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0c1421;
+    }
+
+    code {
+      color: #d3e2f5;
+      font: .84rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+      tab-size: 4;
+    }
+
+    .empty {
+      display: none;
+      padding: 30px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      padding: 0 0 34px;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .toast {
+      min-height: 1.4em;
+      margin: 8px 0 0;
+      color: var(--accent);
+      font-size: .82rem;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 24px, 1120px);
+      }
+
+      header {
+        padding-top: 42px;
+      }
+
+      .toolbar {
+        align-items: stretch;
+        flex-direction: column-reverse;
+      }
+
+      .search {
+        width: 100%;
+      }
+
+      .manual-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+      }
+
+      .pdf-preview {
+        height: 65vh;
+      }
+
+      .program-summary {
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .number {
+        width: 40px;
+        height: 40px;
+      }
+
+      .tag,
+      .program-toggle {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .program-body {
+        padding: 0 14px 16px;
+      }
+
+      .description {
+        margin-left: 0;
+      }
+
+      pre {
+        max-height: 420px;
+        padding: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page">
+    <p class="eyebrow">Data Structures Laboratory · 1BCSL306</p>
+    <h1>DS Lab Programs</h1>
+    <p class="intro">Complete collection for the Data Structures Laboratory (Jain Institute of Technology, Davangere ·
+      4th Semester): the PDF lab manual, six Part-A lab programs, and six Part-B open-ended experiments with sample
+      outputs. Search, copy code or output, or download any <code>.c</code> file.</p>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="filter-tabs" role="tablist" aria-label="Filter by part">
+          <button type="button" class="filter-tab active" data-part="all" role="tab" aria-selected="true">All
+            (12)</button>
+          <button type="button" class="filter-tab" data-part="A" role="tab" aria-selected="false">Part A (6)</button>
+          <button type="button" class="filter-tab" data-part="B" role="tab" aria-selected="false">Part B (6)</button>
+        </div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <label>
+        <span hidden>Search programs</span>
+        <input class="search" id="search" type="search" placeholder="Search programs, topics, or filenames…"
+          autocomplete="off">
+      </label>
+    </div>
+    <section class="manual" aria-labelledby="manual-title">
+      <div class="manual-heading">
+        <div>
+          <h2 id="manual-title">Data Structure Lab Manual (1BCSL306)</h2>
+          <p>Part A Lab Programs &amp; Part B Open-Ended Experiments · PDF</p>
+        </div>
+        <div class="manual-actions">
+          <button type="button" id="manual-toggle" aria-controls="pdf-preview" aria-expanded="false">View
+            manual</button>
+          <a href="./data%20structure%20lab%20manual1.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          <a href="./data%20structure%20lab%20manual1.pdf" download="data structure lab manual.pdf">Download PDF</a>
+        </div>
+      </div>
+      <iframe class="pdf-preview" id="pdf-preview" data-src="./data%20structure%20lab%20manual1.pdf"
+        title="Data Structure Lab Manual PDF preview" hidden>
+        <p>Your browser can't display the PDF inline. <a href="./data%20structure%20lab%20manual1.pdf">Open the lab
+            manual PDF</a>.</p>
+      </iframe>
+    </section>
+    <div id="part-a-section">
+      <div class="section-heading">
+        <h2>Part A — Core Lab Programs</h2>
+        <span>Experiments 1–6</span>
+      </div>
+      <section class="program-list" id="program-list-a" aria-label="Part A DS Lab programs"></section>
+    </div>
+    <div id="part-b-section">
+      <div class="section-heading">
+        <h2>Part B — Open-Ended Experiments</h2>
+        <span>Experiments 1–6 with sample outputs</span>
+      </div>
+      <section class="program-list" id="program-list-b" aria-label="Part B DS Lab programs"></section>
+    </div>
+    <p class="empty" id="empty">No programs match your search.</p>
+  </main>
+
+  <footer class="page">DS Lab · C program collection</footer>
+
+  <script type="text/plain" id="source-1">
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Book {
+    int bookID;
+    char title[100], author[100], status[20];
+    float price;
+} *books;
+
+int n = 0;
+
+void create() {
+    printf("Enter number of books: ");
+    scanf("%d", &n);
+    books = (struct Book *)malloc(n * sizeof(struct Book));
+    if (!books) exit(1);
+
+    for (int i = 0; i < n; i++) {
+        printf("\nBook %d (ID, Title, Author, Price):\n", i + 1);
+        scanf("%d %[^\n] %[^\n] %f", &books[i].bookID, books[i].title, books[i].author, &books[i].price);
+        strcpy(books[i].status, "Available");
+    }
+    printf("Book records created successfully!\n");
+}
+
+void display() {
+    if (n == 0) { printf("No book records available.\n"); return; }
+    for (int i = 0; i < n; i++)
+        printf("\nID: %d | Title: %s | Author: %s | Price: %.2f | Status: %s\n",
+               books[i].bookID, books[i].title, books[i].author, books[i].price, books[i].status);
+}
+
+void search() {
+    int id;
+    printf("Enter Book ID to search: ");
+    scanf("%d", &id);
+    for (int i = 0; i < n; i++) {
+        if (books[i].bookID == id) {
+            printf("Found -> ID: %d | Title: %s | Author: %s | Price: %.2f | Status: %s\n",
+                   books[i].bookID, books[i].title, books[i].author, books[i].price, books[i].status);
+            return;
+        }
+    }
+    printf("Book with ID %d not found.\n", id);
+}
+
+void issueBook() {
+    int id;
+    printf("Enter Book ID to issue: ");
+    scanf("%d", &id);
+    for (int i = 0; i < n; i++) {
+        if (books[i].bookID == id) {
+            if (strcmp(books[i].status, "Available") == 0) {
+                strcpy(books[i].status, "Issued");
+                printf("Book issued successfully.\n");
+            } else {
+                printf("Book is already issued.\n");
+            }
+            return;
+        }
+    }
+    printf("Book not found.\n");
+}
+
+void returnBook() {
+    int id;
+    printf("Enter Book ID to return: ");
+    scanf("%d", &id);
+    for (int i = 0; i < n; i++) {
+        if (books[i].bookID == id) {
+            if (strcmp(books[i].status, "Issued") == 0) {
+                strcpy(books[i].status, "Available");
+                printf("Book returned successfully.\n");
+            } else {
+                printf("Book is already available.\n");
+            }
+            return;
+        }
+    }
+    printf("Book not found.\n");
+}
+
+int main() {
+    int choice;
+    do {
+        printf("\n1.Add  2.Display  3.Search  4.Issue  5.Return  6.Exit\nChoice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: create(); break;
+            case 2: display(); break;
+            case 3: search(); break;
+            case 4: issueBook(); break;
+            case 5: returnBook(); break;
+            case 6: printf("Exiting...\n"); break;
+            default: printf("Invalid choice!\n");
+        }
+    } while (choice != 6);
+    free(books);
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="source-2">
+#include <stdio.h>
+#define MAX 100
+
+typedef struct { int row, col, val; } Term;
+
+void readSparseMatrix(Term a[], int *rows, int *cols) {
+    int element, k = 1;
+    printf("Enter rows and columns: ");
+    scanf("%d %d", rows, cols);
+    a[0].row = *rows; a[0].col = *cols;
+    printf("Enter matrix elements (%d x %d):\n", *rows, *cols);
+    for (int i = 0; i < *rows; i++)
+        for (int j = 0; j < *cols; j++) {
+            scanf("%d", &element);
+            if (element != 0) { a[k].row = i; a[k].col = j; a[k].val = element; k++; }
+        }
+    a[0].val = k - 1;
+}
+
+void displayTriplet(Term a[]) {
+    if (a[0].val == 0) { printf("Matrix is completely zero.\n"); return; }
+    printf("\nRow\tCol\tValue\n---------------------\n");
+    for (int i = 0; i <= a[0].val; i++)
+        printf("%d\t%d\t%d\n", a[i].row, a[i].col, a[i].val);
+}
+
+void transposeSparse(Term a[], Term b[]) {
+    int k = 1;
+    b[0].row = a[0].col; b[0].col = a[0].row; b[0].val = a[0].val;
+    if (a[0].val > 0)
+        for (int col = 0; col < a[0].col; col++)
+            for (int i = 1; i <= a[0].val; i++)
+                if (a[i].col == col) {
+                    b[k].row = a[i].col; b[k].col = a[i].row; b[k].val = a[i].val; k++;
+                }
+}
+
+int addSparse(Term a[], Term b[], Term sum[]) {
+    if (a[0].row != b[0].row || a[0].col != b[0].col) return 0;
+    int i = 1, j = 1, k = 1;
+    sum[0].row = a[0].row; sum[0].col = a[0].col;
+    while (i <= a[0].val && j <= b[0].val) {
+        if (a[i].row < b[j].row || (a[i].row == b[j].row && a[i].col < b[j].col))
+            sum[k++] = a[i++];
+        else if (b[j].row < a[i].row || (b[j].row == a[i].row && b[j].col < a[i].col))
+            sum[k++] = b[j++];
+        else {
+            int addedVal = a[i].val + b[j].val;
+            if (addedVal != 0) { sum[k].row = a[i].row; sum[k].col = a[i].col; sum[k++].val = addedVal; }
+            i++; j++;
+        }
+    }
+    while (i <= a[0].val) sum[k++] = a[i++];
+    while (j <= b[0].val) sum[k++] = b[j++];
+    sum[0].val = k - 1;
+    return 1;
+}
+
+int main() {
+    Term A[MAX], B[MAX], T[MAX], Sum[MAX];
+    int r1, c1, r2, c2, choice;
+    while (1) {
+        printf("\n1.Input(A,B)  2.Display  3.Transpose(A)  4.Add(A+B)  5.Exit\nChoice: ");
+        if (scanf("%d", &choice) != 1) break;
+        switch (choice) {
+            case 1:
+                printf("\n--- Matrix A ---\n"); readSparseMatrix(A, &r1, &c1);
+                printf("\n--- Matrix B ---\n"); readSparseMatrix(B, &r2, &c2);
+                printf("Matrices stored successfully.\n"); break;
+            case 2:
+                printf("\nTriplet A:"); displayTriplet(A);
+                printf("\nTriplet B:"); displayTriplet(B); break;
+            case 3:
+                transposeSparse(A, T); printf("\nTranspose of A:"); displayTriplet(T); break;
+            case 4:
+                if (addSparse(A, B, Sum)) { printf("\nSum (A + B):"); displayTriplet(Sum); }
+                else printf("Error: Dimensions do not match.\n");
+                break;
+            case 5: printf("Exiting program.\n"); return 0;
+            default: printf("Invalid choice!\n");
+        }
+    }
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="source-3">
+#include <stdio.h>
+#define MAX 16
+
+int stack[MAX], top = -1, i;
+
+void push(int value) {
+    if (top == MAX - 1) {
+        printf("[OVERFLOW] Stack is full! Cannot push %d. (MAX=%d)\n", value, MAX);
+        return;
+    }
+    stack[++top] = value;
+    printf("Element %d pushed onto stack.\n", value);
+}
+
+void pop() {
+    if (top == -1) { printf("[UNDERFLOW] Stack is empty!\n"); return; }
+    printf("Element %d popped from stack.\n", stack[top--]);
+}
+
+void display() {
+    if (top == -1) { printf("Stack Status: Empty (top = -1)\n"); return; }
+    printf("\nTop Index: %d | Total Items: %d/%d\n", top, top + 1, MAX);
+    for (i = top; i >= 0; i--)
+        printf(" [%d] -> %d%s\n", i, stack[i], (i == top) ? " <-- TOP" : "");
+}
+
+int main() {
+    int choice, val;
+    while (1) {
+        printf("\n1.Push  2.Pop  3.Display  4.Exit\nChoice: ");
+        if (scanf("%d", &choice) != 1) break;
+        switch (choice) {
+            case 1: printf("Enter element: "); scanf("%d", &val); push(val); break;
+            case 2: pop(); break;
+            case 3: display(); break;
+            case 4: printf("Exiting program.\n"); return 0;
+            default: printf("Invalid choice!\n");
+        }
+    }
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="source-4">
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX], front = -1, rear = -1;
+
+void enqueue() {
+    int job;
+    if (rear == MAX - 1) { printf("Queue Overflow! Printer queue is full.\n"); return; }
+    printf("Enter print job ID: ");
+    scanf("%d", &job);
+    if (front == -1) front = 0;
+    queue[++rear] = job;
+    printf("Print job %d added to the queue.\n", job);
+}
+
+void dequeue() {
+    if (front == -1 || front > rear) { printf("Queue Underflow! No print jobs.\n"); return; }
+    printf("Processing print job: %d\n", queue[front++]);
+    if (front > rear) front = rear = -1;
+}
+
+void display() {
+    if (front == -1) { printf("No print jobs waiting in the queue.\n"); return; }
+    printf("Print jobs waiting: ");
+    for (int i = front; i <= rear; i++) printf("%d ", queue[i]);
+    printf("\nNumber of print jobs waiting: %d\n", rear - front + 1);
+}
+
+int main() {
+    int choice;
+    do {
+        printf("\n1.Add Job  2.Process Job  3.Display Waiting  4.Exit\nChoice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: printf("Exiting Printer Queue.\n"); break;
+            default: printf("Invalid choice!\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="source-5">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node { int coeff, power; struct Node *next; };
+
+struct Node* create() {
+    struct Node *head = (struct Node*)malloc(sizeof(struct Node)), *temp, *newnode;
+    int n;
+    head->next = head; temp = head;
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        newnode = (struct Node*)malloc(sizeof(struct Node));
+        printf("Enter coefficient and power: ");
+        scanf("%d%d", &newnode->coeff, &newnode->power);
+        newnode->next = head; temp->next = newnode; temp = newnode;
+    }
+    return head;
+}
+
+void display(struct Node *head) {
+    struct Node *p = head->next;
+    if (p == head) { printf("0"); return; }
+    while (p != head) {
+        printf("%dx^%d", p->coeff, p->power);
+        p = p->next;
+        if (p != head) printf(" + ");
+    }
+}
+
+struct Node* add(struct Node *p1, struct Node *p2) {
+    struct Node *sum = (struct Node*)malloc(sizeof(struct Node)), *p = p1->next, *q = p2->next, *newnode, *temp;
+    sum->next = sum; temp = sum;
+    while (p != p1 && q != p2) {
+        newnode = (struct Node*)malloc(sizeof(struct Node));
+        if (p->power == q->power) {
+            newnode->coeff = p->coeff + q->coeff; newnode->power = p->power;
+            p = p->next; q = q->next;
+        } else if (p->power > q->power) {
+            newnode->coeff = p->coeff; newnode->power = p->power; p = p->next;
+        } else {
+            newnode->coeff = q->coeff; newnode->power = q->power; q = q->next;
+        }
+        if (newnode->coeff != 0) { newnode->next = sum; temp->next = newnode; temp = newnode; }
+        else free(newnode);
+    }
+    while (p != p1) {
+        newnode = (struct Node*)malloc(sizeof(struct Node));
+        newnode->coeff = p->coeff; newnode->power = p->power;
+        newnode->next = sum; temp->next = newnode; temp = newnode; p = p->next;
+    }
+    while (q != p2) {
+        newnode = (struct Node*)malloc(sizeof(struct Node));
+        newnode->coeff = q->coeff; newnode->power = q->power;
+        newnode->next = sum; temp->next = newnode; temp = newnode; q = q->next;
+    }
+    return sum;
+}
+
+int main() {
+    struct Node *poly1, *poly2, *polysum;
+    printf("\nEnter POLY1\n"); poly1 = create();
+    printf("\nEnter POLY2\n"); poly2 = create();
+    printf("\nPOLY1 = "); display(poly1);
+    printf("\nPOLY2 = "); display(poly2);
+    polysum = add(poly1, poly2);
+    printf("\nPOLYSUM = "); display(polysum);
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="source-6">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node { int data; struct Node *left, *right; };
+
+struct Node* newNode(int data) {
+    struct Node *n = (struct Node*)malloc(sizeof(struct Node));
+    n->data = data; n->left = n->right = NULL;
+    return n;
+}
+
+struct Node* createTree() {
+    struct Node *root = NULL, *queue[50];
+    int n, data, front = 0, rear = 0;
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+    if (n == 0) return NULL;
+    printf("Enter elements: ");
+    scanf("%d", &data);
+    root = newNode(data);
+    queue[rear++] = root;
+    for (int i = 1; i < n; i++) {
+        scanf("%d", &data);
+        struct Node *temp = newNode(data);
+        while (queue[front]->left != NULL && queue[front]->right != NULL) front++;
+        if (queue[front]->left == NULL) queue[front]->left = temp;
+        else queue[front]->right = temp;
+        queue[rear++] = temp;
+    }
+    return root;
+}
+
+void preorder(struct Node *root) {
+    if (root) { printf("%d ", root->data); preorder(root->left); preorder(root->right); }
+}
+
+void inorder(struct Node *root) {
+    if (root) { inorder(root->left); printf("%d ", root->data); inorder(root->right); }
+}
+
+void postorder(struct Node *root) {
+    if (root) { postorder(root->left); postorder(root->right); printf("%d ", root->data); }
+}
+
+int main() {
+    struct Node *root = NULL;
+    int choice;
+    while (1) {
+        printf("\n1.Create Tree  2.Preorder  3.Inorder  4.Postorder  5.Exit\nChoice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: root = createTree(); printf("Binary tree created.\n"); break;
+            case 2: printf("Preorder: "); preorder(root); break;
+            case 3: printf("Inorder: "); inorder(root); break;
+            case 4: printf("Postorder: "); postorder(root); break;
+            case 5: exit(0);
+            default: printf("Invalid choice!");
+        }
+    }
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="source-b1">
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+void push(char c) { stack[++top] = c; }
+char pop() { return stack[top--]; }
+
+int priority(char c) {
+    if (c == '^') return 3;
+    if (c == '*' || c == '/' || c == '%') return 2;
+    if (c == '+' || c == '-') return 1;
+    return 0;
+}
+
+int match(char a, char b) {
+    return (a == '(' && b == ')') || (a == '{' && b == '}') || (a == '[' && b == ']');
+}
+
+int validate(char exp[]) {
+    int expectOperand = 1;
+    top = -1;
+    for (int i = 0; exp[i]; i++) {
+        char c = exp[i];
+        if (isspace(c)) continue;
+        if (isalnum(c)) {
+            if (!expectOperand) return 0;
+            expectOperand = 0;
+        } else if (c == '(' || c == '{' || c == '[') {
+            if (!expectOperand) return 0;
+            push(c);
+        } else if (c == ')' || c == '}' || c == ']') {
+            if (top == -1 || !match(pop(), c)) return 0;
+            expectOperand = 0;
+        } else if (strchr("+-*/%^", c)) {
+            if (expectOperand) return 0;
+            expectOperand = 1;
+        } else return 0;
+    }
+    return top == -1 && !expectOperand;
+}
+
+void infixToPostfix(char exp[]) {
+    char postfix[MAX];
+    int j = 0;
+    top = -1;
+    for (int i = 0; exp[i]; i++) {
+        char c = exp[i];
+        if (isspace(c)) continue;
+        if (isalnum(c)) postfix[j++] = c;
+        else if (c == '(' || c == '{' || c == '[') push(c);
+        else if (c == ')' || c == '}' || c == ']') {
+            while (top != -1 && !strchr("({[", stack[top])) postfix[j++] = pop();
+            pop();
+        } else {
+            while (top != -1 && !strchr("({[", stack[top]) && priority(stack[top]) >= priority(c))
+                postfix[j++] = pop();
+            push(c);
+        }
+    }
+    while (top != -1) postfix[j++] = pop();
+    postfix[j] = '\0';
+    printf("Postfix Expression: %s\n", postfix);
+}
+
+int main() {
+    char exp[MAX];
+    printf("Enter infix expression: ");
+    fgets(exp, MAX, stdin);
+    if (validate(exp)) {
+        printf("Expression is valid.\n");
+        infixToPostfix(exp);
+    } else {
+        printf("Invalid expression!\n");
+    }
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="output-b1">
+Test 1:
+Enter infix expression: {A+[B*C]}
+Expression is valid.
+Postfix Expression: ABC*+
+
+Test 2:
+Enter infix expression: (A+B]*C
+Invalid expression!
+  </script>
+
+  <script type="text/plain" id="source-b2">
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Student {
+    char usn[20], name[50], dept[20];
+    int sem;
+    struct Student *next;
+} *head = NULL;
+
+void create() {
+    int n;
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        struct Student *nn = malloc(sizeof(struct Student)), *temp = head;
+        printf("Student %d (USN Name Sem Dept): ", i + 1);
+        scanf("%s %s %d %s", nn->usn, nn->name, &nn->sem, nn->dept);
+        nn->next = NULL;
+        if (!head) head = nn;
+        else {
+            while (temp->next) temp = temp->next;
+            temp->next = nn;
+        }
+    }
+}
+
+void display() {
+    struct Student *t = head;
+    if (!t) { printf("List is empty.\n"); return; }
+    printf("\nUSN\t\tName\tSem\tDept\n");
+    while (t) {
+        printf("%s\t%s\t%d\t%s\n", t->usn, t->name, t->sem, t->dept);
+        t = t->next;
+    }
+}
+
+void displaySemester() {
+    int sem, found = 0;
+    struct Student *t = head;
+    printf("Enter semester: ");
+    scanf("%d", &sem);
+    while (t) {
+        if (t->sem == sem) {
+            printf("%s | %s | %s\n", t->usn, t->name, t->dept);
+            found = 1;
+        }
+        t = t->next;
+    }
+    if (!found) printf("No students found in semester %d.\n", sem);
+}
+
+void insertAfterName() {
+    char target[50];
+    struct Student *t = head;
+    printf("Enter name after which to insert: ");
+    scanf("%s", target);
+    while (t && strcmp(t->name, target) != 0) t = t->next;
+    if (!t) { printf("Student not found.\n"); return; }
+    struct Student *nn = malloc(sizeof(struct Student));
+    printf("New Student (USN Name Sem Dept): ");
+    scanf("%s %s %d %s", nn->usn, nn->name, &nn->sem, nn->dept);
+    nn->next = t->next;
+    t->next = nn;
+    printf("Inserted successfully.\n");
+}
+
+void deleteStudent() {
+    char usn[20];
+    struct Student *t = head, *prev = NULL;
+    printf("Enter USN to delete: ");
+    scanf("%s", usn);
+    while (t && strcmp(t->usn, usn) != 0) { prev = t; t = t->next; }
+    if (!t) { printf("Student not found.\n"); return; }
+    if (!prev) head = t->next;
+    else prev->next = t->next;
+    free(t);
+    printf("Deleted successfully.\n");
+}
+
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.Create 2.Display 3.By Sem 4.Insert After 5.Delete 6.Exit: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1: create(); break;
+            case 2: display(); break;
+            case 3: displaySemester(); break;
+            case 4: insertAfterName(); break;
+            case 5: deleteStudent(); break;
+            case 6: return 0;
+            default: printf("Invalid choice!\n");
+        }
+    }
+}
+  </script>
+
+  <script type="text/plain" id="output-b2">
+1.Create 2.Display 3.By Sem 4.Insert After 5.Delete 6.Exit: 1
+Enter number of students: 2
+Student 1 (USN Name Sem Dept): 4JD24AI001 Abhi 4 AIML
+Student 2 (USN Name Sem Dept): 4JD24AI002 Anil 4 AIML
+
+1.Create 2.Display 3.By Sem 4.Insert After 5.Delete 6.Exit: 4
+Enter name after which to insert: Abhi
+New Student (USN Name Sem Dept): 4JD24AI003 Kiran 4 AIML
+Inserted successfully.
+
+1.Create 2.Display 3.By Sem 4.Insert After 5.Delete 6.Exit: 2
+USN             Name    Sem     Dept
+4JD24AI001      Abhi    4       AIML
+4JD24AI003      Kiran   4       AIML
+4JD24AI002      Anil    4       AIML
+  </script>
+
+  <script type="text/plain" id="source-b3">
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define SIZE 20
+
+struct Part {
+    char partNo[20], name[30], modelNo[20], desc[100];
+    struct Part *next;
+} *table[SIZE] = {NULL};
+
+int hash(char key[]) {
+    int sum = 0;
+    for (int i = 0; key[i]; i++) sum += key[i];
+    return sum % SIZE;
+}
+
+struct Part* findPart(char key[], int *idx) {
+    for (int i = 0; i < SIZE; i++) {
+        for (struct Part *p = table[i]; p; p = p->next) {
+            if (!strcmp(p->partNo, key) || !strcmp(p->modelNo, key)) {
+                *idx = i;
+                return p;
+            }
+        }
+    }
+    return NULL;
+}
+
+void addPart() {
+    struct Part *p = malloc(sizeof(struct Part));
+    printf("Enter PartNo Name ModelNo Description: ");
+    scanf("%s %s %s %[^\n]", p->partNo, p->name, p->modelNo, p->desc);
+    int idx = hash(p->partNo);
+    p->next = table[idx];
+    table[idx] = p;
+    printf("Part added.\n");
+}
+
+void searchPart() {
+    char key[20]; int idx;
+    printf("Enter PartNo or ModelNo: ");
+    scanf("%s", key);
+    struct Part *p = findPart(key, &idx);
+    if (!p) printf("Part not found.\n");
+    else printf("Found -> PartNo: %s | Name: %s | Model: %s | Desc: %s\n", p->partNo, p->name, p->modelNo, p->desc);
+}
+
+void removePart() {
+    char key[20]; int idx;
+    printf("Enter PartNo or ModelNo to remove: ");
+    scanf("%s", key);
+    struct Part *p = findPart(key, &idx), *prev = table[idx];
+    if (!p) { printf("Part not found.\n"); return; }
+    if (p == table[idx]) table[idx] = p->next;
+    else {
+        while (prev->next != p) prev = prev->next;
+        prev->next = p->next;
+    }
+    free(p);
+    printf("Part removed.\n");
+}
+
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.Add Part 2.Remove Part 3.Search Part 4.Exit: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1: addPart(); break;
+            case 2: removePart(); break;
+            case 3: searchPart(); break;
+            case 4: return 0;
+            default: printf("Invalid choice!\n");
+        }
+    }
+}
+  </script>
+
+  <script type="text/plain" id="output-b3">
+1.Add Part 2.Remove Part 3.Search Part 4.Exit: 1
+Enter PartNo Name ModelNo Description: P1001 Bolt M2024 Stainless Steel
+Part added.
+
+1.Add Part 2.Remove Part 3.Search Part 4.Exit: 3
+Enter PartNo or ModelNo: M2024
+Found -> PartNo: P1001 | Name: Bolt | Model: M2024 | Desc: Stainless Steel
+
+1.Add Part 2.Remove Part 3.Search Part 4.Exit: 2
+Enter PartNo or ModelNo to remove: P1001
+Part removed.
+  </script>
+
+  <script type="text/plain" id="source-b4">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int key;
+    struct Node *left, *right;
+};
+
+struct Node* insert(struct Node *root, int key) {
+    if (!root) {
+        root = malloc(sizeof(struct Node));
+        root->key = key;
+        root->left = root->right = NULL;
+        printf("Key %d inserted.\n", key);
+    } else if (key < root->key) root->left = insert(root->left, key);
+    else if (key > root->key) root->right = insert(root->right, key);
+    else printf("Duplicate key ignored.\n");
+    return root;
+}
+
+void inorder(struct Node *r) { if (r) { inorder(r->left); printf("%d ", r->key); inorder(r->right); } }
+void preorder(struct Node *r) { if (r) { printf("%d ", r->key); preorder(r->left); preorder(r->right); } }
+void postorder(struct Node *r) { if (r) { postorder(r->left); postorder(r->right); printf("%d ", r->key); } }
+
+struct Node* search(struct Node *r, int key) {
+    while (r && r->key != key) r = (key < r->key) ? r->left : r->right;
+    return r;
+}
+
+int main() {
+    struct Node *root = NULL;
+    int ch, key;
+    while (1) {
+        printf("\n1.Insert 2.Inorder 3.Preorder 4.Postorder 5.Search 6.Exit: ");
+        if (scanf("%d", &ch) != 1 || ch == 6) break;
+        switch (ch) {
+            case 1: printf("Enter key: "); scanf("%d", &key); root = insert(root, key); break;
+            case 2: printf("Inorder: "); inorder(root); printf("\n"); break;
+            case 3: printf("Preorder: "); preorder(root); printf("\n"); break;
+            case 4: printf("Postorder: "); postorder(root); printf("\n"); break;
+            case 5:
+                printf("Enter key to search: "); scanf("%d", &key);
+                printf(search(root, key) ? "Key %d found.\n" : "Key %d not found.\n", key);
+                break;
+            default: printf("Invalid choice!\n");
+        }
+    }
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="output-b4">
+1.Insert 2.Inorder 3.Preorder 4.Postorder 5.Search 6.Exit: 1
+Enter key: 50
+Key 50 inserted.
+
+1.Insert 2.Inorder 3.Preorder 4.Postorder 5.Search 6.Exit: 1
+Enter key: 30
+Key 30 inserted.
+
+1.Insert 2.Inorder 3.Preorder 4.Postorder 5.Search 6.Exit: 1
+Enter key: 70
+Key 70 inserted.
+
+1.Insert 2.Inorder 3.Preorder 4.Postorder 5.Search 6.Exit: 2
+Inorder: 30 50 70 
+
+1.Insert 2.Inorder 3.Preorder 4.Postorder 5.Search 6.Exit: 5
+Enter key to search: 70
+Key 70 found.
+  </script>
+
+  <script type="text/plain" id="source-b5">
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define SIZE 20
+
+struct Emp {
+    int no;
+    char name[30], desig[30], dept[30];
+    struct Emp *next;
+} *table[SIZE] = {NULL};
+
+int main() {
+    int ch, no, found;
+    char dept[30];
+    struct Emp *e, *prev;
+
+    while (1) {
+        printf("\n1.Add 2.Search 3.Delete 4.Display by Dept 5.Exit: ");
+        if (scanf("%d", &ch) != 1 || ch == 5) break;
+
+        if (ch >= 1 && ch <= 3) {
+            printf("Enter Emp No: ");
+            scanf("%d", &no);
+            prev = NULL;
+            e = table[no % SIZE];
+            while (e && e->no != no) { prev = e; e = e->next; }
+        }
+
+        switch (ch) {
+            case 1:
+                if (e) { printf("Duplicate emp-no!\n"); break; }
+                e = malloc(sizeof(struct Emp));
+                e->no = no;
+                printf("Enter Name Designation Dept: ");
+                scanf("%s %s %s", e->name, e->desig, e->dept);
+                e->next = table[no % SIZE];
+                table[no % SIZE] = e;
+                printf("Employee added.\n");
+                break;
+            case 2:
+                if (!e) printf("Not found.\n");
+                else printf("No: %d | Name: %s | Desig: %s | Dept: %s\n", e->no, e->name, e->desig, e->dept);
+                break;
+            case 3:
+                if (!e) printf("Not found.\n");
+                else {
+                    if (!prev) table[no % SIZE] = e->next;
+                    else prev->next = e->next;
+                    free(e);
+                    printf("Deleted.\n");
+                }
+                break;
+            case 4:
+                printf("Enter Department: ");
+                scanf("%s", dept);
+                found = 0;
+                for (int i = 0; i < SIZE; i++)
+                    for (e = table[i]; e; e = e->next)
+                        if (!strcmp(e->dept, dept)) {
+                            printf("No: %d | Name: %s | Desig: %s\n", e->no, e->name, e->desig);
+                            found = 1;
+                        }
+                if (!found) printf("No employees found.\n");
+                break;
+            default: printf("Invalid choice!\n");
+        }
+    }
+    return 0;
+}
+  </script>
+
+  <script type="text/plain" id="output-b5">
+1.Add 2.Search 3.Delete 4.Display by Dept 5.Exit: 1
+Enter Emp No: 101
+Enter Name Designation Dept: Ravi Manager IT
+Employee added.
+
+1.Add 2.Search 3.Delete 4.Display by Dept 5.Exit: 4
+Enter Department: IT
+No: 101 | Name: Ravi | Desig: Manager
+
+1.Add 2.Search 3.Delete 4.Display by Dept 5.Exit: 2
+Enter Emp No: 101
+No: 101 | Name: Ravi | Desig: Manager | Dept: IT
+  </script>
+
+  <script type="text/plain" id="source-b6">
+#include <stdio.h>
+#include <string.h>
+#define MAX 20
+
+char city[MAX][30];
+int graph[MAX][MAX], n;
+
+int findCity(char name[]) {
+    for (int i = 0; i < n; i++)
+        if (!strcmp(city[i], name)) return i;
+    return -1;
+}
+
+void createGraph() {
+    printf("Enter number of cities: ");
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        printf("City %d: ", i + 1);
+        scanf("%s", city[i]);
+    }
+    printf("Enter roads (1 = Yes, 0 = No):\n");
+    for (int i = 0; i < n; i++) {
+        graph[i][i] = 0;
+        for (int j = i + 1; j < n; j++) {
+            printf("Road between %s and %s? ", city[i], city[j]);
+            scanf("%d", &graph[i][j]);
+            graph[j][i] = graph[i][j];
+        }
+    }
+}
+
+void displayGraph() {
+    printf("\nAdjacency Matrix:\n\t");
+    for (int i = 0; i < n; i++) printf("%s\t", city[i]);
+    printf("\n");
+    for (int i = 0; i < n; i++) {
+        printf("%s\t", city[i]);
+        for (int j = 0; j < n; j++) printf("%d\t", graph[i][j]);
+        printf("\n");
+    }
+}
+
+void dfs(int v, int visited[], int print) {
+    visited[v] = 1;
+    if (print) printf("%s ", city[v]);
+    for (int i = 0; i < n; i++)
+        if (graph[v][i] && !visited[i]) dfs(i, visited, print);
+}
+
+void reachable() {
+    char name[30]; int visited[MAX] = {0};
+    printf("Enter starting city: ");
+    scanf("%s", name);
+    int v = findCity(name);
+    if (v == -1) { printf("City not found.\n"); return; }
+    printf("Reachable from %s: ", name);
+    dfs(v, visited, 1);
+    printf("\n");
+}
+
+void checkConnected() {
+    char c1[30], c2[30]; int visited[MAX] = {0};
+    printf("Enter two cities: ");
+    scanf("%s %s", c1, c2);
+    int u = findCity(c1), v = findCity(c2);
+    if (u == -1 || v == -1) { printf("City not found.\n"); return; }
+    dfs(u, visited, 0);
+    printf(visited[v] ? "%s and %s are connected.\n" : "%s and %s are NOT connected.\n", c1, c2);
+}
+
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.Create 2.Display 3.Reachable 4.Check Connection 5.Exit: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1: createGraph(); break;
+            case 2: displayGraph(); break;
+            case 3: reachable(); break;
+            case 4: checkConnected(); break;
+            case 5: return 0;
+            default: printf("Invalid choice!\n");
+        }
+    }
+}
+  </script>
+
+  <script type="text/plain" id="output-b6">
+1.Create 2.Display 3.Reachable 4.Check Connection 5.Exit: 1
+Enter number of cities: 4
+City 1: Bidar
+City 2: Gulbarga
+City 3: Bengaluru
+City 4: Mysore
+Enter roads (1 = Yes, 0 = No):
+Road between Bidar and Gulbarga? 1
+Road between Bidar and Bengaluru? 0
+Road between Bidar and Mysore? 0
+Road between Gulbarga and Bengaluru? 1
+Road between Gulbarga and Mysore? 0
+Road between Bengaluru and Mysore? 1
+
+1.Create 2.Display 3.Reachable 4.Check Connection 5.Exit: 2
+Adjacency Matrix:
+        Bidar   Gulbarga Bengaluru Mysore
+Bidar   0       1        0         0
+Gulbarga 1      0        1         0
+Bengaluru 0     1        0         1
+Mysore  0       0        1         0
+
+1.Create 2.Display 3.Reachable 4.Check Connection 5.Exit: 3
+Enter starting city: Bidar
+Reachable from Bidar: Bidar Gulbarga Bengaluru Mysore 
+
+1.Create 2.Display 3.Reachable 4.Check Connection 5.Exit: 4
+Enter two cities: Bidar Mysore
+Bidar and Mysore are connected.
+  </script>
+
+  <script>
+    const programs = [
+      { part: "A", sourceId: "source-1", num: "01", file: "DS - 1.c", title: "Library Book Management", topic: "Structures · Records", description: "Create and display book records, search by ID, and issue or return books." },
+      { part: "A", sourceId: "source-2", num: "02", file: "DS-2.c", title: "Sparse Matrix Operations", topic: "Triplet Representation", description: "Store sparse matrices as triplets, display them, transpose a matrix, and add two matrices." },
+      { part: "A", sourceId: "source-3", num: "03", file: "DS-3.c", title: "Stack Operations", topic: "Array · LIFO", description: "Push, pop, and display values in a bounded array-based stack." },
+      { part: "A", sourceId: "source-4", num: "04", file: "DS-4.c", title: "Printer Job Queue", topic: "Array · FIFO", description: "Add print jobs, process the next job, and display jobs still waiting in the queue." },
+      { part: "A", sourceId: "source-5", num: "05", file: "DS-5.c", title: "Polynomial Addition", topic: "Circular Linked List", description: "Create two polynomials using circular linked lists and combine like powers." },
+      { part: "A", sourceId: "source-6", num: "06", file: "DS-6.c", title: "Binary Tree Traversals", topic: "Binary Tree", description: "Build a binary tree and print its preorder, inorder, and postorder traversals." },
+      { part: "B", sourceId: "source-b1", outputId: "output-b1", num: "B1", file: "DS-B1.c", title: "Infix to Postfix Conversion with Validation", topic: "Stack · Expression", description: "Validates bracket nesting ((), {}, []) and operator placement before converting valid expressions to postfix." },
+      { part: "B", sourceId: "source-b2", outputId: "output-b2", num: "B2", file: "DS-B2.c", title: "Student Record Management", topic: "Singly Linked List", description: "Manages student records (USN, Name, Semester, Department) with creation, display, semester filtering, insertion after a name, and deletion by USN." },
+      { part: "B", sourceId: "source-b3", outputId: "output-b3", num: "B3", file: "DS-B3.c", title: "Machine Parts Inventory", topic: "Hash Table · Chaining", description: "Uses a hash table (SIZE 20) to insert, search, and remove parts by Part Number or Model Number." },
+      { part: "B", sourceId: "source-b4", outputId: "output-b4", num: "B4", file: "DS-B4.c", title: "Hierarchical Data Management", topic: "Binary Search Tree", description: "Implements insertion, recursive traversals (Inorder, Preorder, Postorder), and key-based searching in a BST." },
+      { part: "B", sourceId: "source-b5", outputId: "output-b5", num: "B5", file: "DS-B5.c", title: "Employee Records Indexing", topic: "Hash Table · Indexing", description: "Indexes employees by emp-no % SIZE and supports adding, searching, deleting by emp-no, and filtering by department." },
+      { part: "B", sourceId: "source-b6", outputId: "output-b6", num: "B6", file: "DS-B6.c", title: "City Road Connectivity", topic: "Graph · DFS", description: "Models an undirected graph using an adjacency matrix and uses Depth-First Search (DFS) to find reachable cities and verify connectivity." }
+    ];
+
+    const listA = document.getElementById("program-list-a");
+    const listB = document.getElementById("program-list-b");
+    const sectionA = document.getElementById("part-a-section");
+    const sectionB = document.getElementById("part-b-section");
+    const search = document.getElementById("search");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+    const manualToggle = document.getElementById("manual-toggle");
+    const pdfPreview = document.getElementById("pdf-preview");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+
+    let activePart = "all";
+
+    manualToggle.addEventListener("click", () => {
+      const isOpening = pdfPreview.hidden;
+      pdfPreview.hidden = !isOpening;
+      manualToggle.setAttribute("aria-expanded", String(isOpening));
+      manualToggle.textContent = isOpening ? "Hide manual" : "View manual";
+      if (isOpening) {
+        pdfPreview.src = pdfPreview.dataset.src;
+      } else {
+        pdfPreview.removeAttribute("src");
+      }
+    });
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activePart = tab.dataset.part;
+        filterTabs.forEach((t) => {
+          const isSelected = t === tab;
+          t.classList.toggle("active", isSelected);
+          t.setAttribute("aria-selected", String(isSelected));
+        });
+        render();
+      });
+    });
+
+    async function copyText(text, toast, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.textContent = `${label} copied to clipboard.`;
+      } catch {
+        toast.textContent = "Clipboard access is unavailable in this browser context.";
+      }
+    }
+
+    function createCard(program) {
+      const isPartB = program.part === "B";
+      const card = document.createElement("article");
+      card.className = "program";
+
+      const summary = document.createElement("div");
+      summary.className = "program-summary";
+      const number = document.createElement("span");
+      number.className = isPartB ? "number part-b" : "number";
+      number.textContent = program.num;
+
+      const heading = document.createElement("span");
+      const title = document.createElement("h2");
+      title.textContent = program.title;
+      const badge = document.createElement("span");
+      badge.className = isPartB ? "part-badge part-b" : "part-badge";
+      badge.textContent = `Part ${program.part}`;
+      title.append(badge);
+      const filename = document.createElement("span");
+      filename.className = "filename";
+      filename.textContent = program.file;
+      heading.append(title, filename);
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = program.topic;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "program-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = isPartB ? "View code & output" : "View code";
+      summary.append(number, heading, tag, toggle);
+
+      const body = document.createElement("div");
+      body.className = "program-body";
+      body.hidden = true;
+      const description = document.createElement("p");
+      description.className = "description";
+      description.textContent = program.description;
+
+      const actions = document.createElement("div");
+      actions.className = "code-actions";
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.textContent = "Copy code";
+      const download = document.createElement("button");
+      download.type = "button";
+      download.textContent = "Download .c";
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      const source = document.getElementById(program.sourceId).textContent.trim();
+      code.textContent = source;
+      pre.append(code);
+
+      const toast = document.createElement("p");
+      toast.className = "toast";
+      toast.setAttribute("aria-live", "polite");
+
+      copy.addEventListener("click", () => copyText(source, toast, "Source code"));
+
+      download.addEventListener("click", () => {
+        const file = new Blob([source + "\n"], { type: "text/x-c" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = program.file;
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      actions.append(copy, download);
+      body.append(description, actions, pre);
+
+      if (program.outputId) {
+        const outputText = document.getElementById(program.outputId).textContent.trim();
+        const outputSection = document.createElement("div");
+        outputSection.className = "output-section";
+
+        const outputHeader = document.createElement("div");
+        outputHeader.className = "output-header";
+        const outputLabel = document.createElement("span");
+        outputLabel.className = "output-label";
+        outputLabel.textContent = "Sample Output";
+        const copyOut = document.createElement("button");
+        copyOut.type = "button";
+        copyOut.textContent = "Copy output";
+        copyOut.addEventListener("click", () => copyText(outputText, toast, "Sample output"));
+        outputHeader.append(outputLabel, copyOut);
+
+        const outPre = document.createElement("pre");
+        outPre.className = "output-pre";
+        const outCode = document.createElement("code");
+        outCode.textContent = outputText;
+        outPre.append(outCode);
+
+        outputSection.append(outputHeader, outPre);
+        body.append(outputSection);
+      }
+
+      body.append(toast);
+
+      toggle.addEventListener("click", () => {
+        const isOpening = body.hidden;
+        document.querySelectorAll(".program").forEach((otherCard) => {
+          const otherBody = otherCard.querySelector(".program-body");
+          const otherToggle = otherCard.querySelector(".program-toggle");
+          otherBody.hidden = true;
+          otherToggle.setAttribute("aria-expanded", "false");
+          otherToggle.textContent = otherCard.dataset.hasOutput === "true" ? "View code & output" : "View code";
+        });
+        if (isOpening) {
+          body.hidden = false;
+          toggle.setAttribute("aria-expanded", "true");
+          toggle.textContent = "Hide";
+        }
+      });
+
+      card.dataset.hasOutput = String(Boolean(program.outputId));
+      card.append(summary, body);
+      return card;
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const visible = programs.filter((program) => {
+        const matchesPart = activePart === "all" || program.part === activePart;
+        const matchesQuery = `${program.file} ${program.title} ${program.topic} ${program.description} part ${program.part}`.toLowerCase().includes(query);
+        return matchesPart && matchesQuery;
+      });
+
+      listA.replaceChildren();
+      listB.replaceChildren();
+
+      const visibleA = visible.filter((p) => p.part === "A");
+      const visibleB = visible.filter((p) => p.part === "B");
+
+      visibleA.forEach((p) => listA.append(createCard(p)));
+      visibleB.forEach((p) => listB.append(createCard(p)));
+
+      sectionA.hidden = visibleA.length === 0;
+      sectionB.hidden = visibleB.length === 0;
+
+      count.textContent = `${visible.length} of ${programs.length} programs`;
+      empty.style.display = visible.length ? "none" : "block";
+    }
+
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+
+</html>
